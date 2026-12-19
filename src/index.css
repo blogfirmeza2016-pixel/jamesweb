@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --jw-bg: #f4f7fa;
+    --jw-surface: #ffffff;
+    --jw-surface-alt: #ebf0f5;
+    --jw-border: #d5e0eb;
+    --jw-ink: #0c1724;
+    --jw-muted: #526478;
+    --jw-gold: #a67521;
+    --jw-gold-hover: #8d6118;
+    --jw-gold-soft: rgba(166, 117, 33, 0.11);
+    --jw-cyan: #0284c7;
+    --jw-cyan-soft: rgba(2, 132, 199, 0.1);
+    --jw-grid: rgba(12, 23, 36, 0.04);
+    --jw-font-display: "Chakra Petch", system-ui, sans-serif;
+    --jw-font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    --jw-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .dark {
+    --jw-bg: #060a11;
+    --jw-surface: #0b121e;
+    --jw-surface-alt: #101a2a;
+    --jw-border: #1a283d;
+    --jw-ink: #e4edf7;
+    --jw-muted: #8296ad;
+    --jw-gold: #d4a24c;
+    --jw-gold-hover: #e1b567;
+    --jw-gold-soft: rgba(212, 162, 76, 0.13);
+    --jw-cyan: #38bdf8;
+    --jw-cyan-soft: rgba(56, 189, 248, 0.11);
+    --jw-grid: rgba(212, 162, 76, 0.035);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background-color: var(--jw-bg);
+    color: var(--jw-ink);
+    font-family: var(--jw-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--jw-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--jw-font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--jw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-observatory-grid {
+  background-color: var(--jw-bg);
+  background-image:
+    radial-gradient(56rem 32rem at 20% -10%, var(--jw-gold-soft), transparent 65%),
+    linear-gradient(var(--jw-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--jw-grid) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+.jw-surface {
+  background-color: var(--jw-surface);
+  border: 1px solid var(--jw-border);
+}
+
+.jw-surface-alt {
+  background-color: var(--jw-surface-alt);
+}
+
+.jw-btn-primary {
+  background-color: var(--jw-gold);
+  color: #080d14;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 120ms ease;
+}
+
+.dark .jw-btn-primary {
+  color: #080d14;
+}
+
+:root:not(.dark) .jw-btn-primary {
+  color: #ffffff;
+}
+
+.jw-btn-primary:hover:not(:disabled) {
+  background-color: var(--jw-gold-hover);
+}
+
+.jw-btn-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Webb Hexagonal Reactor Animation */
+@keyframes jw-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jw-pulse-core {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.jw-ring-spin {
+  transform-origin: 50% 50%;
+  animation: jw-spin-slow 4.2s linear infinite;
+}
+
+.jw-core-pulse {
+  transform-origin: 50% 50%;
+  animation: jw-pulse-core 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jw-ring-spin,
+  .jw-core-pulse {
+    animation: none;
+  }
+}

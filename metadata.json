@@ -1,0 +1,6 @@
+{
+  "name": "James Web",
+  "description": "Central de comando local com autenticação para o assistente de IA James Web (Ollama), automação do PC, permissões e telemetria do sistema.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
